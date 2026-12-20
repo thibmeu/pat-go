@@ -6,7 +6,7 @@ import (
 	"github.com/cloudflare/pat-go/quicwire"
 	"github.com/cloudflare/pat-go/tokens"
 	"github.com/cloudflare/pat-go/tokens/private"
-	"github.com/cloudflare/pat-go/tokens/type2"
+	"github.com/cloudflare/pat-go/tokens/public"
 	"golang.org/x/crypto/cryptobyte"
 )
 
@@ -52,8 +52,8 @@ func (r *BatchedTokenRequest) Unmarshal(data []byte) bool {
 		switch token_type {
 		case private.BasicPrivateTokenType, private.RistrettoPrivateTokenType:
 			token_request = new(private.PrivateTokenRequest)
-		case type2.BasicPublicTokenType:
-			token_request = new(type2.BasicPublicTokenRequest)
+		case public.BasicPublicTokenType, public.BlindRSA4096PublicTokenType:
+			token_request = new(public.PublicTokenRequest)
 		default:
 			return false
 		}

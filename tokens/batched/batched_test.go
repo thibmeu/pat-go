@@ -17,7 +17,7 @@ import (
 	"github.com/cloudflare/circl/oprf"
 	"github.com/cloudflare/pat-go/tokens"
 	"github.com/cloudflare/pat-go/tokens/private"
-	"github.com/cloudflare/pat-go/tokens/type2"
+	"github.com/cloudflare/pat-go/tokens/public"
 	"github.com/cloudflare/pat-go/util"
 	"golang.org/x/crypto/hkdf"
 )
@@ -52,6 +52,61 @@ Yg0f1rCxEAQo5BVppiQFp0FA7W52DUnMEfBtiehZ6xArW7crO91gFRqKBWZ3Jjyz
 /JcS8m5UgQxC8mmb/2wLD5TDvWw+XCfjUgWmvqIi5dcJgmuTAn5X
 -----END RSA PRIVATE KEY-----`
 
+// 4096-bit RSA private key from draft-meunier-privacypass-blindrsa-4096 Appendix A
+const testTokenPrivateKey4096 = `
+-----BEGIN PRIVATE KEY-----
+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
+6v4L7FN74ZVg7KmbTTMqb2ki+s/rd7k=
+-----END PRIVATE KEY-----`
+
 func loadPrivateKey(t testing.TB) *rsa.PrivateKey {
 	block, _ := pem.Decode([]byte(testTokenPrivateKey))
 	if block == nil || block.Type != "RSA PRIVATE KEY" {
@@ -64,6 +119,20 @@ func loadPrivateKey(t testing.TB) *rsa.PrivateKey {
 	}
 
 	return privateKey
+}
+
+func loadPrivateKey4096(t testing.TB) *rsa.PrivateKey {
+	block, _ := pem.Decode([]byte(testTokenPrivateKey4096))
+	if block == nil || block.Type != "PRIVATE KEY" {
+		t.Fatal("PEM private key decoding failed")
+	}
+
+	privateKey, err := x509.ParsePKCS8PrivateKey(block.Bytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return privateKey.(*rsa.PrivateKey)
 }
 
 const (
@@ -82,11 +151,11 @@ func createTokenChallenge(tokenType uint16, redemptionContext []byte, issuerName
 	return challenge
 }
 
-type basicIssuer[T private.PrivateIssuer | type2.BasicPublicIssuer] struct {
+type basicIssuer[T private.PrivateIssuer | public.PublicIssuer] struct {
 	inner T
 }
 
-func newBasicIssuer[T private.PrivateIssuer | type2.BasicPublicIssuer](inner T) basicIssuer[T] {
+func newBasicIssuer[T private.PrivateIssuer | public.PublicIssuer](inner T) basicIssuer[T] {
 	return basicIssuer[T]{
 		inner,
 	}
@@ -100,8 +169,8 @@ func (i basicIssuer[T]) Evaluate(req tokens.TokenRequest) ([]byte, error) {
 			return nil, errors.New("TokenRequest does not match issuer type")
 		}
 		return inner.Evaluate(req)
-	case type2.BasicPublicIssuer:
-		req, ok := req.(*type2.BasicPublicTokenRequest)
+	case public.PublicIssuer:
+		req, ok := req.(*public.PublicTokenRequest)
 		if !ok {
 			return nil, errors.New("TokenRequest does not match issuer type")
 		}
@@ -115,7 +184,7 @@ func (i basicIssuer[T]) TokenKeyID() []byte {
 	switch inner := any(i.inner).(type) {
 	case private.PrivateIssuer:
 		return inner.TokenKeyID()
-	case type2.BasicPublicIssuer:
+	case public.PublicIssuer:
 		return inner.TokenKeyID()
 	default:
 		panic("unreachable")
@@ -126,7 +195,7 @@ func (i basicIssuer[T]) Type() uint16 {
 	switch inner := any(i.inner).(type) {
 	case private.PrivateIssuer:
 		return inner.Type()
-	case type2.BasicPublicIssuer:
+	case public.PublicIssuer:
 		return inner.Type()
 	default:
 		panic("unreachable")
@@ -137,8 +206,8 @@ func UnmarshalArbitratyToken(tokenType uint16, data []byte) (tokens.Token, error
 	switch tokenType {
 	case private.BasicPrivateTokenType, private.RistrettoPrivateTokenType:
 		return private.UnmarshalPrivateToken(data)
-	case type2.BasicPublicTokenType:
-		return type2.UnmarshalToken(data)
+	case public.BasicPublicTokenType, public.BlindRSA4096PublicTokenType:
+		return public.UnmarshalPublicToken(data)
 	default:
 		return tokens.Token{}, errors.New("invalid Token encoding")
 	}
@@ -320,16 +389,16 @@ type innerGeneratePrivate struct {
 	client    *private.PrivateClient
 }
 
-type innerGenerateType2 struct {
+type innerGeneratePublic struct {
 	challenge tokens.TokenChallenge
 	sk        *rsa.PrivateKey
-	issuer    *type2.BasicPublicIssuer
-	client    *type2.BasicPublicClient
+	issuer    *public.PublicIssuer
+	client    *public.PublicClient
 }
 
 type innerGenerate struct {
 	inner1 *innerGeneratePrivate
-	inner2 *innerGenerateType2
+	inner2 *innerGeneratePublic
 }
 
 func newInnerGeneratePrivate(i *innerGeneratePrivate) innerGenerate {
@@ -339,7 +408,7 @@ func newInnerGeneratePrivate(i *innerGeneratePrivate) innerGenerate {
 	}
 }
 
-func newInnerGenerateType2(i *innerGenerateType2) innerGenerate {
+func newInnerGeneratePublic(i *innerGeneratePublic) innerGenerate {
 	return innerGenerate{
 		inner1: nil,
 		inner2: i,
@@ -410,20 +479,20 @@ func (i innerGenerate) CreateTokenRequest(challenge []byte, nonce nonceOption) (
 		if err != nil {
 			return nil, err
 		}
-		state := newTokenRequestStateType2(&type2BasicPublicTokenRequestState{&requestState, blind, salt})
+		state := newTokenRequestStatePublic(&publicTokenRequestState{&requestState, blind, salt})
 		return &state, nil
 	}
 	return nil, errors.New("unreachable")
 }
 
-type type2BasicPublicTokenRequestState struct {
-	reqState    *type2.BasicPublicTokenRequestState
+type publicTokenRequestState struct {
+	reqState    *public.PublicTokenRequestState
 	blind, salt []byte
 }
 
 type tokenRequestState struct {
 	state1 *private.PrivateTokenRequestState
-	state2 *type2BasicPublicTokenRequestState
+	state2 *publicTokenRequestState
 }
 
 func newTokenRequestStatePrivate(req *private.PrivateTokenRequestState) tokenRequestState {
@@ -433,7 +502,7 @@ func newTokenRequestStatePrivate(req *private.PrivateTokenRequestState) tokenReq
 	}
 }
 
-func newTokenRequestStateType2(req *type2BasicPublicTokenRequestState) tokenRequestState {
+func newTokenRequestStatePublic(req *publicTokenRequestState) tokenRequestState {
 	return tokenRequestState{
 		state1: nil,
 		state2: req,
@@ -522,7 +591,7 @@ func generateNonceOption(tokenType uint16) (*nonceOption, error) {
 	}
 
 	switch tokenType {
-	case private.BasicPrivateTokenType, private.RistrettoPrivateTokenType, type2.BasicPublicTokenType:
+	case private.BasicPrivateTokenType, private.RistrettoPrivateTokenType, public.BasicPublicTokenType, public.BlindRSA4096PublicTokenType:
 		option := newSingleNonceOption(nonces[0])
 		return &option, nil
 	default:
@@ -712,27 +781,34 @@ func verifyBasicPrivateIssuanceTestVector(t *testing.T, vector BatchedIssuanceTe
 				issuer,
 				&client,
 			})
-		case type2.BasicPublicTokenType:
+		case public.BasicPublicTokenType, public.BlindRSA4096PublicTokenType:
 			challengeEnc := issuance.challenge
 			challenge, err := tokens.UnmarshalTokenChallenge(challengeEnc)
 			if err != nil {
 				t.Error(err)
 			}
 			sk := util.MustUnmarshalPrivateKey(issuance.skS)
-			issuer := type2.NewBasicPublicIssuer(sk)
+			var issuer *public.PublicIssuer
+			var client public.PublicClient
+			if issuance.tokenType == public.BasicPublicTokenType {
+				issuer = public.NewBasicPublicIssuer(sk)
+				client = public.NewBasicPublicClient()
+			} else {
+				issuer = public.NewBlindRSA4096PublicIssuer(sk)
+				client = public.NewBlindRSA4096PublicClient()
+			}
 			issuers[i] = newBasicIssuer(*issuer)
-			client := &type2.BasicPublicClient{}
 			requestState, err := client.CreateTokenRequestWithBlind(challengeEnc, issuance.nonce, issuer.TokenKeyID(), issuer.TokenKey(), issuance.blind, issuance.salt)
 			if err != nil {
 				t.Error(err)
 			}
-			requestStates[i] = newTokenRequestStateType2(&type2BasicPublicTokenRequestState{&requestState, issuance.blind, issuance.salt})
+			requestStates[i] = newTokenRequestStatePublic(&publicTokenRequestState{&requestState, issuance.blind, issuance.salt})
 			requests[i] = requestState.Request()
-			tokenGenerate[i] = newInnerGenerateType2(&innerGenerateType2{
+			tokenGenerate[i] = newInnerGeneratePublic(&innerGeneratePublic{
 				challenge,
 				sk,
 				issuer,
-				client,
+				&client,
 			})
 		}
 	}
@@ -767,7 +843,7 @@ func verifyBasicPrivateIssuanceTestVector(t *testing.T, vector BatchedIssuanceTe
 		issuance := vector.issuance[i]
 
 		switch issuance.tokenType {
-		case private.BasicPrivateTokenType, private.RistrettoPrivateTokenType, type2.BasicPublicTokenType:
+		case private.BasicPrivateTokenType, private.RistrettoPrivateTokenType, public.BasicPublicTokenType, public.BlindRSA4096PublicTokenType:
 			if !bytes.Equal(option.token.Marshal(), issuance.token.Marshal()) {
 				t.Fatal("Token mismatch")
 			}
@@ -800,19 +876,26 @@ func TestVectorGenerateBatchedIssuance(t *testing.T) {
 			createTokenChallenge(private.BasicPrivateTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
 		},
 		{
-			createTokenChallenge(type2.BasicPublicTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
+			createTokenChallenge(public.BasicPublicTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
+		},
+		{
+			createTokenChallenge(public.BlindRSA4096PublicTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
 		},
 		{
 			createTokenChallenge(private.BasicPrivateTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
 			createTokenChallenge(private.BasicPrivateTokenType, nil, "issuer.example", []string{"origin.example"}),
 		},
 		{
-			createTokenChallenge(type2.BasicPublicTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
-			createTokenChallenge(type2.BasicPublicTokenType, nil, "issuer.example", []string{"origin.example"}),
+			createTokenChallenge(public.BasicPublicTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
+			createTokenChallenge(public.BasicPublicTokenType, nil, "issuer.example", []string{"origin.example"}),
 		},
 		{
 			createTokenChallenge(private.BasicPrivateTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
-			createTokenChallenge(type2.BasicPublicTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
+			createTokenChallenge(public.BasicPublicTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
+		},
+		{
+			createTokenChallenge(public.BasicPublicTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
+			createTokenChallenge(public.BlindRSA4096PublicTokenType, redemptionContext, "issuer.example", []string{"origin.example"}),
 		},
 	}
 
@@ -861,19 +944,33 @@ func TestVectorGenerateBatchedIssuance(t *testing.T) {
 					issuer,
 					&client,
 				})
-			case type2.BasicPublicTokenType:
+			case public.BasicPublicTokenType:
 				sk := loadPrivateKey(t)
-				issuer := type2.NewBasicPublicIssuer(sk)
+				issuer := public.NewBasicPublicIssuer(sk)
 				if issuer == nil {
 					t.Fatal("Error creating type2 issuer")
 				}
 				issuers = append(issuers, newBasicIssuer(*issuer))
-				client := &type2.BasicPublicClient{}
-				generateArgs[j] = newInnerGenerateType2(&innerGenerateType2{
+				client := public.NewBasicPublicClient()
+				generateArgs[j] = newInnerGeneratePublic(&innerGeneratePublic{
 					challenge,
 					sk,
 					issuer,
-					client,
+					&client,
+				})
+			case public.BlindRSA4096PublicTokenType:
+				sk := loadPrivateKey4096(t)
+				issuer := public.NewBlindRSA4096PublicIssuer(sk)
+				if issuer == nil {
+					t.Fatal("Error creating type6 issuer")
+				}
+				issuers = append(issuers, newBasicIssuer(*issuer))
+				client := public.NewBlindRSA4096PublicClient()
+				generateArgs[j] = newInnerGeneratePublic(&innerGeneratePublic{
+					challenge,
+					sk,
+					issuer,
+					&client,
 				})
 			default:
 				t.Fatal("unsupported challenge token type for testing")
@@ -916,4 +1013,57 @@ func TestVectorVerifyBatchedIssuance(t *testing.T) {
 	}
 
 	verifyBatchedIssuanceTestVectors(t, encoded)
+}
+
+func TestBatchedPublicTokenRequestUnmarshal(t *testing.T) {
+	issuer2 := public.NewBasicPublicIssuer(loadPrivateKey(t))
+	issuer6 := public.NewBlindRSA4096PublicIssuer(loadPrivateKey4096(t))
+	client2 := public.NewBasicPublicClient()
+	client6 := public.NewBlindRSA4096PublicClient()
+
+	nonce := make([]byte, 32)
+	util.MustRead(t, rand.Reader, nonce)
+
+	ch2 := createTokenChallenge(public.BasicPublicTokenType, nil, "issuer.example", []string{"origin.example"}).Marshal()
+	ch6 := createTokenChallenge(public.BlindRSA4096PublicTokenType, nil, "issuer.example", []string{"origin.example"}).Marshal()
+
+	state2, err := client2.CreateTokenRequest(ch2, nonce, issuer2.TokenKeyID(), issuer2.TokenKey())
+	if err != nil {
+		t.Fatal(err)
+	}
+	state6, err := client6.CreateTokenRequest(ch6, nonce, issuer6.TokenKeyID(), issuer6.TokenKey())
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	batchedClient := NewBasicClient()
+	batchedReq, err := batchedClient.CreateTokenRequest([]tokens.TokenRequestWithDetails{state2.Request(), state6.Request()})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var decoded BatchedTokenRequest
+	if !decoded.Unmarshal(batchedReq.Marshal()) {
+		t.Fatal("failed to unmarshal batched request containing type2 and type6")
+	}
+
+	batchedIssuer := NewBasicBatchedIssuer(newBasicIssuer(*issuer2), newBasicIssuer(*issuer6))
+	batchedResp, err := batchedIssuer.EvaluateBatch(&decoded)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	resps, err := UnmarshalBatchedTokenResponses(batchedResp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(resps) != 2 {
+		t.Fatalf("expected 2 responses, got %d", len(resps))
+	}
+	if _, err := state2.FinalizeToken(resps[0]); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := state6.FinalizeToken(resps[1]); err != nil {
+		t.Fatal(err)
+	}
 }

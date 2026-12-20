@@ -5,7 +5,7 @@ import (
 
 	"github.com/cloudflare/pat-go/quicwire"
 	"github.com/cloudflare/pat-go/tokens/private"
-	"github.com/cloudflare/pat-go/tokens/type2"
+	"github.com/cloudflare/pat-go/tokens/public"
 	"golang.org/x/crypto/cryptobyte"
 )
 
@@ -41,8 +41,10 @@ func UnmarshalBatchedTokenResponses(data []byte) ([][]byte, error) {
 				token_response_length = uint16(private.BasicNe + 2*private.BasicNk) // Ne + 2*Ns
 			case private.RistrettoPrivateTokenType:
 				token_response_length = uint16(private.RistrettoNe + 2*private.RistrettoNk) // Ne + 2*Ns
-			case type2.BasicPublicTokenType:
-				token_response_length = uint16(type2.Nk) // Nk
+			case public.BasicPublicTokenType:
+				token_response_length = uint16(public.BasicNk) // Nk
+			case public.BlindRSA4096PublicTokenType:
+				token_response_length = uint16(public.BlindRSA4096Nk) // Nk
 			default:
 				return nil, fmt.Errorf("invalid Token encoding")
 			}

@@ -68,7 +68,7 @@ if "type3-ecdsa-blinding" in sys.argv[1]:
     ]
     format_vector(ordered_keys, sys.argv[1])
 
-if "type2-issuance" in sys.argv[1]:
+if "type2-issuance" in sys.argv[1] or "type6-issuance" in sys.argv[1]:
     ordered_keys = [
         "skS", "pkS", "token_challenge", "nonce", "blind", "salt", "token_request", "token_response", "token"
     ]

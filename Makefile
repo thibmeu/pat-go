@@ -1,4 +1,4 @@
-test: test_token test_type1 test_type1_amortized test_type2 test_type3 test_type5 test_type5_amortized test_typeBatched
+test: test_token test_type1 test_type1_amortized test_type2 test_type3 test_type5 test_type5_amortized test_type6 test_typeBatched
 	go test ./... -run TestVectorVerifyToken --count=1
 
 vectors: test
@@ -13,6 +13,7 @@ vectors: test
 	TYPE3_ANON_ORIGIN_ID_TEST_VECTORS_OUT=type3-anon-origin-id-test-vectors.json go test -v -run TestVectorGenerateAnonOriginID ./...
 	TYPE3_ORIGIN_ENCRYPTION_TEST_VECTORS_OUT=type3-origin-encryption-test-vectors.json go test -v -run TestVectorGenerateOriginEncryption ./...
 	TYPE5_ISSUANCE_TEST_VECTORS_OUT=type5-issuance-test-vectors.json go test -v -run TestVectorGenerateRistrettoPrivateIssuance ./...
+	TYPE6_ISSUANCE_TEST_VECTORS_OUT=type6-issuance-test-vectors.json go test -v -run TestVectorGenerateBlindRSA4096Issuance ./...
 
 bench:
 	go test -bench=.
@@ -35,9 +36,9 @@ test_type1_amortized:
 
 test_type2:
 	TYPE2_ISSUANCE_TEST_VECTORS_IN=type2-issuance-test-vectors.json \
-	go test -v --count=1 ./tokens/type2/...
+	go test -v --count=1 ./tokens/public/...
 	TYPE2_ISSUANCE_TEST_VECTORS_IN=type2-issuance-test-vectors.rust.json \
-	go test -v --count=1 ./tokens/type2/...
+	go test -v --count=1 -run TestVectorVerifyBasicIssuance ./tokens/public/...
 
 test_type3:
 	TYPE3_ANON_ORIGIN_ID_TEST_VECTORS_IN=type3-anon-origin-id-test-vectors.json       \
@@ -57,6 +58,10 @@ test_type5_amortized:
 	go test -v --count=1 -run TestVectorVerifyAmortizedRistrettoPrivateIssuance ./tokens/amortized/...
 	AMORTIZED_TYPE5_ISSUANCE_TEST_VECTORS_IN=type5-issuance-test-vectors.rust.json \
 	go test -v --count=1 -run TestVectorVerifyAmortizedRistrettoPrivateIssuance ./tokens/amortized/...
+
+test_type6:
+	TYPE6_ISSUANCE_TEST_VECTORS_IN=type6-issuance-test-vectors.json \
+	go test -v --count=1 -run TestVectorVerifyBlindRSA4096Issuance ./tokens/public/...
 
 test_typeBatched:
 	BATCHED_ISSUANCE_TEST_VECTORS_IN=batched-issuance-test-vectors.json \

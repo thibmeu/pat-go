@@ -5,7 +5,7 @@ import (
 
 	"github.com/cloudflare/pat-go/tokens"
 	"github.com/cloudflare/pat-go/tokens/private"
-	"github.com/cloudflare/pat-go/tokens/type2"
+	"github.com/cloudflare/pat-go/tokens/public"
 )
 
 type BatchedClient struct {
@@ -33,9 +33,9 @@ func (c BatchedClient) CreateTokenRequest(tokenRequests []tokens.TokenRequestWit
 			if !ok || casted.Type() != private.RistrettoPrivateTokenType {
 				return nil, fmt.Errorf("invalid token request type")
 			}
-		case type2.BasicPublicTokenType:
-			casted, ok := tokenRequest.(*type2.BasicPublicTokenRequest)
-			if !ok || casted.Type() != type2.BasicPublicTokenType {
+		case public.BasicPublicTokenType, public.BlindRSA4096PublicTokenType:
+			casted, ok := tokenRequest.(*public.PublicTokenRequest)
+			if !ok || casted.Type() != tokenRequest.Type() {
 				return nil, fmt.Errorf("invalid token request type")
 			}
 		default:
